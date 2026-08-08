@@ -1,0 +1,246 @@
+/* ===== GENERAL APP BACKGROUND ===== */
+.root {
+    -fx-background-color: linear-gradient(to bottom, #ff1c1c, #b30000);
+    -fx-font-family: "Arial";
+}
+
+/* ===== LABELS ===== */
+.label {
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+}
+
+.label.title {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+/* ===== BUTTONS ===== */
+.button {
+    -fx-background-color: #ffffff;
+    -fx-text-fill: #d10000;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10;
+    -fx-padding: 8 16 8 16;
+}
+
+.button:hover {
+    -fx-background-color: #ffe5e5;
+}
+
+/* ===== TEXT FIELD ===== */
+.text-field {
+    -fx-background-color: white;
+    -fx-border-color: #d10000;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+}
+
+/* ===== LIST VIEW ===== */
+.list-view {
+    -fx-background-color: white;
+    -fx-border-color: #d10000;
+}
+
+.list-cell {
+    -fx-padding: 8;
+    -fx-font-size: 14px;
+}
+
+.list-cell:selected {
+    -fx-background-color: #ff4d4d;
+    -fx-text-fill: white;
+}
+
+/*!* ===== VBOX / PANELS ===== *!*/
+/*.vbox {*/
+/*    -fx-spacing: 10;*/
+/*    -fx-padding: 15;*/
+/*}*/
+
+/* ===== DETAIL SCENE ===== */
+
+/* Red header panel */
+.detail-header {
+    -fx-background-color: #CC0000;
+    -fx-padding: 10 10 0 10;
+    -fx-pref-height: 160;
+}
+
+/* ===== Name box inside header ===== */
+.detail-name-box {
+    -fx-padding: 20 20 0 20;
+    -fx-spacing: 4;
+    -fx-alignment: center-left;
+}
+
+.detail-id-label {
+    -fx-text-fill: rgba(255,255,255,0.8);
+    -fx-font-size: 13px;
+}
+
+.detail-name-label {
+    -fx-text-fill: white;
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+}
+
+/* ===== Type badge ===== */
+.type-badge {
+    -fx-text-fill: white;
+    -fx-padding: 3 12 3 12;
+    -fx-background-radius: 20;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-border-color: white;
+    -fx-border-radius: 20;
+}
+
+/* ===== Type badge colors ===== */
+.type-fire     { -fx-background-color: #F08030; }
+.type-water    { -fx-background-color: #6890F0; }
+.type-grass    { -fx-background-color: #78C850; }
+.type-electric { -fx-background-color: #F8D030; }
+.type-psychic  { -fx-background-color: #F85888; }
+.type-ice      { -fx-background-color: #98D8D8; }
+.type-dragon   { -fx-background-color: #7038F8; }
+.type-dark     { -fx-background-color: #705848; }
+.type-fairy    { -fx-background-color: #EE99AC; }
+.type-fighting { -fx-background-color: #C03028; }
+.type-flying   { -fx-background-color: #A890F0; }
+.type-poison   { -fx-background-color: #A040A0; }
+.type-ground   { -fx-background-color: #E0C068; }
+.type-rock     { -fx-background-color: #B8A038; }
+.type-bug      { -fx-background-color: #A8B820; }
+.type-ghost    { -fx-background-color: #705898; }
+.type-steel    { -fx-background-color: #B8B8D0; }
+.type-normal   { -fx-background-color: #A8A878; }
+.type-unknown  { -fx-background-color: #68A090; }
+
+/* ===== Stats box ===== */
+.detail-stats-box {
+    -fx-background-color: white;
+    -fx-padding: 10 20 10 20;
+}
+
+.stat-key {
+    -fx-font-size: 13px;
+    -fx-text-fill: #888888;
+    -fx-pref-width: 80;
+}
+
+.stat-value {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #222222;
+}
+
+.stat-row {
+    -fx-alignment: center-left;
+    -fx-padding: 10 0 10 0;
+    -fx-spacing: 20;
+}
+
+/* =====  Description box ===== */
+.detail-desc-box {
+    -fx-background-color: #F5F5F5;
+    -fx-padding: 15 20 15 20;
+    -fx-border-color: #E0E0E0;
+    -fx-border-width: 1 0 1 0;
+    -fx-spacing: 6;
+}
+
+.detail-desc-title {
+    -fx-font-size: 11px;
+    -fx-text-fill: #999999;
+    -fx-font-weight: bold;
+}
+
+.detail-desc-label {
+    -fx-font-size: 13px;
+    -fx-text-fill: #333333;
+    -fx-wrap-text: true;
+}
+
+/* ===== Detail buttons ===== */
+.detail-button-row {
+    -fx-alignment: center;
+    -fx-padding: 20;
+    -fx-spacing: 15;
+}
+
+.detail-add-button {
+    -fx-background-color: #CC0000;
+    -fx-text-fill: white;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 25;
+    -fx-padding: 10 30 10 30;
+    -fx-cursor: hand;
+}
+
+.detail-add-button:hover {
+    -fx-background-color: #aa0000;
+}
+
+.detail-add-button:disabled {
+    -fx-background-color: #999999;
+    -fx-text-fill: white;
+}
+
+.detail-back-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #CC0000;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-border-color: #CC0000;
+    -fx-border-radius: 25;
+    -fx-background-radius: 25;
+    -fx-padding: 10 30 10 30;
+    -fx-cursor: hand;
+}
+
+.detail-back-button:hover {
+    -fx-background-color: #ffe5e5;
+}
+
+/* ===== Detail scene root background ===== */
+.detail-root {
+    -fx-background-color: white;
+}
+
+/* ===== Favorites empty slot ===== */
+.fav-empty-slot {
+    -fx-border-color: black;
+    -fx-border-style: dashed;
+    -fx-opacity: 0.3;
+    -fx-pref-width: 80;
+    -fx-pref-height: 100;
+}
+
+/* ===== Favorites cell ===== */
+.fav-cell {
+    -fx-cursor: hand;
+    -fx-alignment: center;
+    -fx-spacing: 5;
+}
+
+/* ===== Sound Button ===== */
+.detail-sound-inline-button {
+    -fx-background-color: #1a73e8;
+    -fx-text-fill: white;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 20;
+    -fx-padding: 4 14 4 14;
+    -fx-cursor: hand;
+}
+
+.detail-sound-inline-button:hover {
+    -fx-background-color: #1558b0;
+}
+
+.detail-sound-inline-button:disabled {
+    -fx-background-color: #999999;
+    -fx-text-fill: white;
+}

@@ -1,0 +1,100 @@
+Kanto Pokédex - Project Summary
+================================
+
+OVERVIEW
+--------
+A JavaFX desktop application that serves as a Pokédex for the original 151 Kanto
+Pokémon. It uses the free PokéAPI (pokeapi.co) to fetch live Pokémon data and
+displays it through a clean, multi-scene UI.
+
+
+PROJECT STRUCTURE
+-----------------
+src/main/java/com/pokedex/kantopokedex/
+  - HelloApplication.java     Main application, all scenes and navigation
+  - PokeAPIService.java        Handles all HTTP requests to PokéAPI
+  - DetailedPokemon.java       Data model holding Pokémon info
+  - FavoritesManager.java      Manages the favorites list (up to 12 Pokémon)
+
+src/main/resources/
+  - images/pokeball.png        App icon (window title bar and Mac dock)
+  - images/pokeball.ico        App icon (Windows launcher)
+  - style.css                  Stylesheet applied to all scenes
+
+
+SCENES
+------
+Main Scene
+  - Welcome screen with pokeball image
+  - Buttons: Search, Browse, Favorites, Exit
+
+Search Scene
+  - Input field and Search button side by side
+  - Accepts Pokémon name or Pokédex number (1-151 only)
+  - Shows "Analyzing..." with cycling random Pokémon sprites for 8 seconds
+  - Navigates to Detail Scene on successful search
+
+Browse Scene
+  - Loads all 151 Kanto Pokémon names from API on background thread
+  - Scrollable list, click any Pokémon to view details
+  - Navigates to Detail Scene on selection
+
+Favorites Scene
+  - Displays up to 12 saved Pokémon in a 4x3 grid of clickable sprites
+  - Empty slots shown as dashed placeholders
+  - Shows "No favorite Pokémon selected yet." if empty
+  - Remove input at bottom accepts name or Pokédex number
+  - Clicking a sprite navigates to Detail Scene
+
+Detail Scene
+  - Shows Pokémon sprite, name, ID, type, height (ft), weight (lbs)
+  - Add to Favorites button (disables after use)
+  - Back button returns to the previous scene
+
+
+API INTEGRATION (PokeAPIService.java)
+--------------------------------------
+fetchPokemon(String name)
+  - Hits https://pokeapi.co/api/v2/pokemon/{name}
+  - Returns null if Pokémon ID is over 151
+  - Parses: name, id, height, weight, type, sprite URL
+  - Converts height from decimetres to feet
+  - Converts weight from hectograms to lbs
+  - Capitalizes name and type
+
+fetchKantoPokemonNames()
+  - Hits https://pokeapi.co/api/v2/pokemon?limit=151&offset=0
+  - Returns list of all 151 Kanto Pokémon names, capitalized
+
+
+FAVORITES MANAGER (FavoritesManager.java)
+------------------------------------------
+  - Max 12 favorites enforced on add
+  - Duplicate prevention using Pokémon ID comparison
+  - Remove by name or Pokédex number (case-insensitive)
+  - isFavorite() check using ID matching
+
+
+THREADING
+----------
+All API calls run on background daemon threads to keep the UI responsive.
+JavaFX UI updates are dispatched back via Platform.runLater().
+
+
+DEPENDENCIES (pom.xml)
+-----------------------
+  - JavaFX Controls 21.0.6
+  - JavaFX FXML 21.0.6
+  - ControlsFX 11.2.1
+  - org.json 20240303
+  - JUnit Jupiter 5.12.1 (test)
+  - Java source/target: 21
+  - javafx-maven-plugin 0.0.8
+
+
+PLATFORM NOTES
+--------------
+  - Mac: Dock icon set via java.awt.Taskbar, app name set via
+    apple.awt.application.name system property before launch()
+  - Windows: Uses pokeball.ico for launcher/taskbar icon via pom.xml
+  - Icon file: pokeball.png (recommend 512x512 for Mac sharpness)
